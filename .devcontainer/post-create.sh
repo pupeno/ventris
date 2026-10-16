@@ -24,3 +24,7 @@ fi
 echo "==> Installing Codex and Claude Code"
 npm config set allow-scripts=@anthropic-ai/claude-code --location=user
 npm install -g @openai/codex @anthropic-ai/claude-code
+
+echo "==> Installing uv"
+command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
