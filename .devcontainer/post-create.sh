@@ -22,5 +22,4 @@ if [ ! -f "$HOME/.config/starship.toml" ]; then
 fi
 
 echo "==> Installing Codex and Claude Code"
-npm config set allow-scripts=@anthropic-ai/claude-code --location=user
-npm install -g @openai/codex @anthropic-ai/claude-code
+npm install -g --allow-scripts=@anthropic-ai/claude-code @openai/codex @anthropic-ai/claude-code
