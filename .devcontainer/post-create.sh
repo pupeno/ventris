@@ -9,11 +9,10 @@ echo "==> Upgrading packages"
 sudo apt-get update
 sudo apt-get upgrade --yes
 
-echo "==> Installing ripgrep"
-sudo apt-get install --yes ripgrep
+echo "==> Installing required packages and useful development tools"
+sudo apt-get install --yes python3-full ripgrep starship
 
-echo "==> Installing Starship"
-sudo apt-get install starship --yes
+echo "==> Configuring Starship"
 grep -qxF 'eval "$(starship init bash)"' "$HOME/.bashrc" || echo 'eval "$(starship init bash)"' >> "$HOME/.bashrc"
 grep -qxF 'eval "$(starship init zsh)"' "$HOME/.zshrc" || echo 'eval "$(starship init zsh)"' >> "$HOME/.zshrc"
 mkdir -p "$HOME/.config"
