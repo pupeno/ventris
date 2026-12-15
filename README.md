@@ -122,10 +122,10 @@ Training tracks runs and checkpoints locally in `data/mlflow/` by default, witho
 Start the UI when needed:
 
 ```console
-mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db --port 5000
+mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db --port 3080
 ```
 
-Open http://localhost:5000 and select `ventris`.
+Open http://localhost:3080 and select `ventris`.
 
 Training prints run IDs and `models:/MODEL_ID` checkpoint references. Generation also accepts native registry aliases such as `models:/ventris-rope-v1@selected`.
 

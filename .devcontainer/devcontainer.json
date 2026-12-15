@@ -14,6 +14,12 @@
     // Fixes the hostname so shell prompts and logs identify the container, and exposes host GPUs.
     "runArgs": ["--hostname", "ventris", "--gpus", "all"],
 
+    "containerEnv": { "MLFLOW_PORT": "3080" },
+    "forwardPorts": [3080],
+    "portsAttributes": {
+        "3080": { "label": "MLflow UI", "requireLocalPort": true }
+    },
+
     "mounts": [
         // One volume for the whole container home so all config survive a rebuild.
         "source=ventris-home,target=/home/vscode,type=volume",
