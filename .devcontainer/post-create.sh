@@ -10,7 +10,7 @@ sudo apt-get update
 sudo apt-get upgrade --yes
 
 echo "==> Installing required packages and useful development tools"
-sudo apt-get install --yes python3-full ripgrep starship
+sudo apt-get install --yes file python3-full ripgrep starship
 
 echo "==> Configuring Starship"
 grep -qxF 'eval "$(starship init bash)"' "$HOME/.bashrc" || echo 'eval "$(starship init bash)"' >> "$HOME/.bashrc"
