@@ -1,34 +1,33 @@
 {
+    // Display name in VS Code. Set the Docker hostname separately below.
     "name": "ventris",
 
-    // Generic base image, everything else is custom installed.
+    // Published Ubuntu base with the vscode user and common development tools.
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
 
     "features": {
-        // Install node.
+        // Provide Node.js and npm to run JavaScript tools and install packages.
         "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
-        // Install the GitHub CLI.
+        // Use gh to authenticate with GitHub and manage issues and pull requests.
         "ghcr.io/devcontainers/features/github-cli:1": {}
     },
 
-    // Fixes the hostname so shell prompts and logs identify the container, and exposes host GPUs.
-    "runArgs": ["--hostname", "ventris", "--gpus", "all"],
-
-    "containerEnv": { "MLFLOW_PORT": "3080" },
-    "forwardPorts": [3080],
-    "portsAttributes": {
-        "3080": { "label": "MLflow UI", "requireLocalPort": true }
-    },
-
-    "mounts": [
-        // One volume for the whole container home so all config survive a rebuild.
-        "source=ventris-home,target=/home/vscode,type=volume",
+    "runArgs": [
+        // Give each checkout a distinct Docker container name based on its folder.
+        "--name", "${localWorkspaceFolderBasename}_devcontainer-dev-1",
+        // Give the container access to all NVIDIA GPUs on the host.
+        "--gpus", "all",
+        // Make the project recognizable in shell prompts and logs.
+        "--hostname", "ventris"
     ],
 
-    // Runs the post-create script to set up the container.
-    "postCreateCommand": ".devcontainer/post-create.sh",
+    // Run both the container and its development tools as the same non-root user.
+    "containerUser": "vscode",
+    "remoteUser": "vscode",
 
-    // Connect to the devcontainer as non-root.
-    // It allows Claude Code run with --dangerously-skip-permissions.
-    "remoteUser": "vscode"
+    "containerEnv": { "MLFLOW_PORT": "3080" },
+
+    // Dev Containers runs this script once after creating the container.
+    "postCreateCommand": ["./.devcontainer/post-create.sh"],
+    "waitFor": "postCreateCommand"
 }
