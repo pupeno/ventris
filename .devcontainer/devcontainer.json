@@ -15,19 +15,19 @@
     "runArgs": [
         // Give each checkout a distinct Docker container name based on its folder.
         "--name", "${localWorkspaceFolderBasename}_devcontainer-dev-1",
+        // Identify each checkout by its folder name in shell prompts and logs.
+        "--hostname", "${localWorkspaceFolderBasename}",
         // Give the container access to all NVIDIA GPUs on the host.
-        "--gpus", "all",
-        // Make the project recognizable in shell prompts and logs.
-        "--hostname", "ventris"
+        "--gpus", "all"
     ],
 
     // Run both the container and its development tools as the same non-root user.
     "containerUser": "vscode",
     "remoteUser": "vscode",
 
-    "containerEnv": { "MLFLOW_PORT": "3080" },
-
     // Dev Containers runs this script once after creating the container.
     "postCreateCommand": ["./.devcontainer/post-create.sh"],
-    "waitFor": "postCreateCommand"
+    "waitFor": "postCreateCommand",
+
+    "containerEnv": { "MLFLOW_PORT": "3080" }
 }

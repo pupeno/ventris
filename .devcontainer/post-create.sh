@@ -3,7 +3,7 @@
 # Fail fast, fail early, fail loud.
 set -euo pipefail
 
-echo "==> Upgrading packages"
+echo "==> Upgrading OS packages"
 sudo apt-get update
 sudo apt-get upgrade --yes
 
