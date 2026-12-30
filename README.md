@@ -13,7 +13,7 @@ RoPE replaces learned position embeddings with rotary positions on queries and k
 
 A version changes when an architecture changes in a backward-incompatible way. Models with the same architecture and version can have different parameter counts, for example by using different numbers of layers. The variant describes how the model was trained.
 
-## Setup
+## Initial setup
 
 Install the dependencies:
 
@@ -21,13 +21,15 @@ Install the dependencies:
 uv sync
 ```
 
-## Activate virtual environment
+## Development
+
+### Activate virtual environment
 
 ```console
 source .venv/bin/activate
 ```
 
-## Train the tokenizer
+### Train the tokenizer
 
 ```console
 scripts/train_tokenizer.py
@@ -35,13 +37,13 @@ scripts/train_tokenizer.py
 
 It will automatically download the data it needs.
 
-## Prepare data for training
+### Prepare data for training
 
 ```console
 scripts/prepare_data.py
 ```
 
-## Train the model
+### Train the model
 
 Training script is:
 
@@ -91,7 +93,7 @@ Train on every GPU in the machine with one process per GPU:
 torchrun --standalone --nproc-per-node=gpu scripts/train.py --architecture vanilla
 ```
 
-## Generate text
+### Generate text
 
 Generate text from a checkpoint:
 
@@ -101,21 +103,7 @@ scripts/generate.py \
   --prompt "The purpose of education is"
 ```
 
-## Evaluate on PIQA
-
-Evaluate one model on all 1,838 labeled PIQA validation questions, zero-shot:
-
-```console
-scripts/evaluate.py --checkpoint models:/ventris-vanilla-v1@selected
-scripts/evaluate.py --checkpoint models:/ventris-rope-v1@selected
-scripts/evaluate.py --hf-model openai-community/gpt2 --hf-revision 607a30d783dfa663caf39e06633721c8d4cfcd7e
-```
-
-Exact `models:/MODEL_ID` checkpoint references also work. Each invocation prints a new MLflow evaluation run ID. Compare `piqa/acc` and `piqa/acc_norm` (answer-character-normalized accuracy) in the `ventris` experiment. The artifacts contain aggregate results, every question's candidate scores and correct answer, and the resolved model/tokenizer, dataset, and execution configuration. GPT-2 weights stay in the Hugging Face cache; evaluations reuse their external MLflow model identity.
-
-The dataset revision and harness are pinned. Evaluation uses each model's own tokenizer and context, without a chat template; this compares complete models on PIQA validation, not the test leaderboard or general model quality. See `scripts/evaluate.py --help` for device, precision, device batch size, and local tracking options.
-
-## MLflow
+### MLflow
 
 Training tracks runs and checkpoints locally in `data/mlflow/` by default, without a running service.
 
@@ -129,6 +117,39 @@ Open http://localhost:3080 and select `ventris`.
 
 Training prints run IDs and `models:/MODEL_ID` checkpoint references. Generation also accepts native registry aliases such as `models:/ventris-rope-v1@selected`.
 
+## Tests and checks
+
+### Fix formatting
+
+```console
+ruff format .
+```
+
+### Run all checks
+
+```console
+ruff format --check .
+ruff check .
+basedpyright
+pytest -q
+```
+
+## Benchmarks
+
+### Evaluate on PIQA
+
+Evaluate one model on all 1,838 labeled PIQA validation questions, zero-shot:
+
+```console
+scripts/evaluate.py --checkpoint models:/ventris-vanilla-v1@selected
+scripts/evaluate.py --checkpoint models:/ventris-rope-v1@selected
+scripts/evaluate.py --hf-model openai-community/gpt2 --hf-revision 607a30d783dfa663caf39e06633721c8d4cfcd7e
+```
+
+Exact `models:/MODEL_ID` checkpoint references also work. Each invocation prints a new MLflow evaluation run ID. Compare `piqa/acc` and `piqa/acc_norm` (answer-character-normalized accuracy) in the `ventris` experiment. The artifacts contain aggregate results, every question's candidate scores and correct answer, and the resolved model/tokenizer, dataset, and execution configuration. GPT-2 weights stay in the Hugging Face cache; evaluations reuse their external MLflow model identity.
+
+The dataset revision and harness are pinned. Evaluation uses each model's own tokenizer and context, without a chat template; this compares complete models on PIQA validation, not the test leaderboard or general model quality. See `scripts/evaluate.py --help` for device, precision, device batch size, and local tracking options.
+
 ### Compare evaluation results
 
 Choose **Model training → ventris → Runs** and filter with `params.dataset_repository = 'baber/piqa'`. Run names identify the models.
@@ -140,18 +161,3 @@ For individual answers, click **Artifact evaluation** (the third view icon besid
 1. Select **Table: piqa_questions.json**.
 2. Under **Group by**, select `question_id`, `question`, and `correct_answer`.
 3. Under **Compare**, choose `prediction` or `normalized_prediction` for answers, or `correct` or `normalized_correct` for successes and errors.
-
-## Fix formatting
-
-```console
-ruff format .
-```
-
-## Run all checks
-
-```console
-ruff format --check .
-ruff check .
-basedpyright
-pytest -q
-```

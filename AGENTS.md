@@ -2,53 +2,38 @@
 
 ## README.md
 
-Read the README for setup, commands and checks. Keep a development README short and focused on how to work with the project. Use examples that work across agents and models. Prefer short lists over long tables. Keep session notes and implementation details out.
+Keep the README a short guide for developers working on the project. Include common commands and brief explanations. Leave out decision records, architectural details and work logs.
 
-## Temporary files
+### Commands
 
-- Use the system `/tmp` for disposable examples, logs, screenshots and scratch work. Clean up your own files. Prefer showing changes through the Git diff.
-- The repository’s `tmp/` belongs to the user. Leave existing files and directories untouched unless asked. Only add requested artifacts or uncommitted inputs that must survive a reboot.
+Organize commands into separate sections in workflow order: **Initial setup**, **Development**, **Tests and checks** and **Benchmarks**. Omit sections that don't apply. Include only commands developers run manually.
+
+Separate one-time setup, per-shell setup and repeatable work. Use headings only for groups of commands. Introduce each copyable block briefly, noting prerequisites and timing when useful. Warn about destructive effects immediately before the command. Update commands when workflows change.
+
+## User files
+
+The project’s `tmp/` belongs to the user. Never use it for scratch work or intermediate output, even if it already exists.
+
+When the user explicitly requests a file that doesn’t belong in version control, save it in the project’s `tmp/` unless they specify another location. Put only the requested files there. Leave existing files and directories untouched unless asked to change them.
 
 ## Runnable scripts
 
-Give each standalone script an appropriate shebang (for example, `#!/usr/bin/env python` for Python) and set its executable bit with `chmod +x`. Show the direct invocation, such as `./script.py`. If the script needs a virtual environment, include activation in the once-per-shell setup.
+Start each standalone script with a shebang for its interpreter and make it executable with `chmod +x`.
 
-## Presenting commands to the user
+## Code organization
 
-Separate setup (working directory, environment activation, persistent exports) from repeatable work in separately labeled code blocks. Distinguish once-per-environment preparation from once-per-shell setup. Omit setup already satisfied. Keep command-specific environment assignments with the work command.
-
-Put descriptions, prerequisites, and explanations outside code blocks. Snippets should contain only commands, without comments, so the copy button copies exactly what the user should run. Repeating work with shell history should not repeat setup.
-
-## Missing tools
-
-If a required command is missing, use a workaround to complete the task. Afterwards, tell the user which tool was missing and why it was needed so they can add it to `.devcontainer/`.
-
-## Markdown formatting
-
-Match the file’s paragraph wrapping. If it uses one physical line per paragraph, keep that style even when a paragraph exceeds the code line-length limit. For new files, follow the closest comparable Markdown file.
-
-## User questions
-
-When the user asks a question, answer it. Make changes only if the user also asks for them. This includes questions about earlier decisions and reports of potential problems.
+Order functions and methods from high-level orchestration to implementation details. Place helpers after the functions that call them, so reading a file from top to bottom reveals the big picture first.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues and specs live in GitHub Issues for `pupeno/ventris`. Before working with issues or specs, read `docs/agents/issue-tracker.md`.
+Track issues and specs in GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-The five canonical triage roles use their default label names. Before triaging or applying triage labels, read `docs/agents/triage-labels.md`.
+Use the five default triage labels. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-This repo is single-context: a root `GLOSSARY.md` and `docs/adr/`. Before exploring the codebase, read `docs/agents/domain.md`.
-
-## Code organization
-
-Order functions and methods outside in: high-level entry points and orchestration first, followed by the helpers they call, then lower-level details. A linear read should establish the big picture before the implementation details.
-
-## Verification
-
-Make sure formatting and checks pass before committing or reporting completion. Run tests when the change warrants them. Comment-only changes do not require tests.
+Use a single-context layout with `GLOSSARY.md` and `docs/adr/` at the repository root. See `docs/agents/domain.md`.
